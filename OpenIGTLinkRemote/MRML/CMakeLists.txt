@@ -25,6 +25,12 @@ LIST(APPEND ${KIT}_TARGET_LIBRARIES
   ${MRML_LIBRARIES}
   )
 
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+    ${Slicer_Libs_LIBRARY_DIRS}
+    ${EXTRA_MODULE_LIB_DIRS}
+    ${vtkAddon_LIB_DIR}
+)
+
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleMRML(
   NAME ${KIT}

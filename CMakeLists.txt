@@ -39,7 +39,7 @@ endif()
 # Extension modules
 add_subdirectory(OpenIGTLinkIF)
 add_subdirectory(OpenIGTLinkRemote)
-add_subdirectory(PlusRemote)
+#add_subdirectory(PlusRemote)
 if(Slicer_USE_PYTHONQT)
   add_subdirectory(UltrasoundRemoteControl)
   add_subdirectory(GenericSerialDeviceRemoteControl)

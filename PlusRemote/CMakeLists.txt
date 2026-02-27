@@ -7,6 +7,8 @@ add_subdirectory(MRML)
 add_subdirectory(Logic)
 add_subdirectory(Widgets)
 
+find_package(Qt5 REQUIRED COMPONENTS Multimedia)
+
 #-----------------------------------------------------------------------------
 set(MODULE_EXPORT_DIRECTIVE "Q_SLICER_QTMODULES_${MODULE_NAME_UPPER}_EXPORT")
 
@@ -18,6 +20,8 @@ set(MODULE_INCLUDE_DIRECTORIES
   ${CMAKE_CURRENT_BINARY_DIR}/Logic
   ${CMAKE_CURRENT_SOURCE_DIR}/Widgets
   ${CMAKE_CURRENT_BINARY_DIR}/Widgets
+  ${vtkSlicerAnnotationsModuleMRML_INCLUDE_DIRS}
+  ${vtkSlicerMarkupsModuleMRML_INCLUDE_DIRS}
   )
 
 set(MODULE_SRCS
@@ -37,7 +41,7 @@ set(MODULE_MOC_SRCS
   qSlicerPlusConfigFileReader.h
   qSlicerPlusConfigFileIOOptionsWidget.h
   )
-  
+
 set(MODULE_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
   vtkSlicer${MODULE_NAME}ModuleMRML
@@ -46,6 +50,7 @@ set(MODULE_TARGET_LIBRARIES
   qMRMLWidgets
   MRMLLogic
   qSlicerBaseQTCore
+  Qt5::Multimedia
   )
 
 set(MODULE_UI_SRCS
@@ -56,6 +61,12 @@ set(MODULE_UI_SRCS
 set(MODULE_RESOURCES
   Resources/qSlicer${MODULE_NAME}Module.qrc
   )
+
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+  ${Slicer_Libs_LIBRARY_DIRS}
+  ${EXTRA_MODULE_LIB_DIRS}
+  ${vtkAddon_LIB_DIR}
+)
 
 #-----------------------------------------------------------------------------
 slicerMacroBuildQtModule(

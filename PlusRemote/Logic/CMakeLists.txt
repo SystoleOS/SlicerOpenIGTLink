@@ -10,6 +10,11 @@ set(${KIT}_INCLUDE_DIRECTORIES
   ${vtkSlicerVolumeRenderingModuleMRML_INCLUDE_DIRS}
   ${vtkSlicerVolumeRenderingModuleMRMLDisplayableManager_SOURCE_DIR}
   ${vtkSlicerVolumeRenderingModuleMRMLDisplayableManager_BINARY_DIR}
+  ${vtkSlicerAnnotationsModuleMRML_INCLUDE_DIRS}
+  ${vtkSlicerMarkupsModuleMRML_INCLUDE_DIRS}
+  ${vtkSlicerVolumeRenderingModuleLogic_INCLUDE_DIRS}
+  ${vtkSlicerVolumeRenderingModuleMRML_INCLUDE_DIRS}
+  ${vtkSlicerVolumeRenderingMRMLDisplayableManager_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
@@ -24,6 +29,12 @@ set(${KIT}_TARGET_LIBRARIES
   vtkSlicerVolumeRenderingModuleMRMLDisplayableManager
   qSlicerVolumeRenderingModuleWidgets
   )
+
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+  ${Slicer_Libs_LIBRARY_DIRS}
+  ${EXTRA_MODULE_LIB_DIRS}
+  ${vtkAddon_LIB_DIR}
+)
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleLogic(

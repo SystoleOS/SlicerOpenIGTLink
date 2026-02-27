@@ -8,6 +8,8 @@ set(${KIT}_INCLUDE_DIRECTORIES
   ${vtkSlicerOpenIGTLinkIFModuleMRML_SOURCE_DIR}
   ${vtkSlicerOpenIGTLinkIFModuleMRML_BINARY_DIR}
   ${OpenIGTLinkIO_INCLUDE_DIRS}
+  ${vtkSlicerColorsModuleLogic_INCLUDE_DIRS}
+  ${Slicer_Libs_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
@@ -22,6 +24,13 @@ set(${KIT}_TARGET_LIBRARIES
   ${VTK_LIBRARIES}
   ${ITK_LIBRARIES}
   )
+
+
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+  ${Slicer_Libs_LIBRARY_DIRS}
+  ${EXTRA_MODULE_LIB_DIRS}
+  ${vtkAddon_LIB_DIR}
+)
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleLogic(

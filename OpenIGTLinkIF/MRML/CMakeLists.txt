@@ -10,6 +10,7 @@ set(${KIT}_INCLUDE_DIRECTORIES
   ${CMAKE_CURRENT_SOURCE_DIR}/../Logic
   ${CMAKE_CURRENT_BINARY_DIR}/../Logic
   ${OpenIGTLinkIO_INCLUDE_DIRS}
+  ${vtkSlicerMarkupsModuleMRML_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
@@ -40,10 +41,23 @@ set(${KIT}_TARGET_LIBRARIES
   ${OpenIGTLinkIO_LIBRARIES}
   ${MRML_LIBRARIES}
   SlicerBaseLogic
+  qSlicerApp
+  qSlicerBaseQTApp
+  qSlicerBaseQTCore
+  SlicerBaseLogic
+  qSlicerBaseQTGUI
   vtkSlicerAnnotationsModuleMRML
   vtkSlicerMarkupsModuleMRML
-  qSlicerBaseQTGUI
+  ${CTK_LIBRARIES}
+  ${VTK_LIBRARIES}
+  vtkAddon
   )
+
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+  ${Slicer_Libs_LIBRARY_DIRS}
+  ${EXTRA_MODULE_LIB_DIRS}
+  ${vtkAddon_LIB_DIR}
+)
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleMRML(

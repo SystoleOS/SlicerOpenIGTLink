@@ -6,6 +6,7 @@ set(${KIT}_EXPORT_DIRECTIVE "Q_SLICER_QTMODULES_${MODULE_NAME_UPPER}_WIDGETS_EXP
 
 set(${KIT}_INCLUDE_DIRECTORIES
   ${CMAKE_BUILD_DIR}
+  ${vtkSlicerAnnotationsModuleMRML_INCLUDE_DIRS}
   )
 
 set(${KIT}_SRCS
@@ -35,7 +36,14 @@ set(${KIT}_RESOURCES
 
 set(${KIT}_TARGET_LIBRARIES
   vtkSlicer${MODULE_NAME}ModuleLogic
+  qMRMLWidgets
   )
+
+link_directories(${Slicer_Base_LIBRARY_DIRS}
+  ${Slicer_Libs_LIBRARY_DIRS}
+  ${EXTRA_MODULE_LIB_DIRS}
+  ${vtkAddon_LIB_DIR}
+)
 
 #-----------------------------------------------------------------------------
 SlicerMacroBuildModuleWidgets(
@@ -49,4 +57,3 @@ SlicerMacroBuildModuleWidgets(
   RESOURCES ${${KIT}_RESOURCES}
   WRAP_PYTHONQT
   )
-
